@@ -667,3 +667,99 @@ body::after{
   .reveal{opacity:1;transform:none}
   .thumb img,.card button:hover .thumb img{transition:none}
 }
+
+/* ---------- worked with / tools ---------- */
+.credits{
+  border-top:1px solid var(--line);
+  padding-block:clamp(42px,6vw,76px);
+}
+.credits-grid{display:grid;gap:clamp(30px,4vw,56px)}
+.credits-block{display:grid;gap:18px;align-content:start}
+.logo-row{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 34px;
+  align-items:baseline;
+}
+.logo-row li{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(18px,2.3vw,28px);
+  line-height:1;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  opacity:.68;
+}
+.tool-row{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px 24px;
+  align-items:center;
+  font-size:13px;
+  letter-spacing:.04em;
+  color:var(--ink-soft);
+}
+.tool-row li{display:inline-flex;align-items:center;gap:9px}
+.tool-badge{
+  display:inline-grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border:1px solid rgba(244,241,234,.34);
+  border-radius:6px;
+  font-family:var(--display);
+  font-size:12.5px;
+  line-height:1;
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+@media (min-width:900px){
+  .credits-grid{grid-template-columns:1.45fr .85fr;align-items:start}
+}
+
+/* icons inside the about fact lists */
+.fact-list li{display:flex;align-items:center;gap:10px}
+.fact-list svg{flex:none;opacity:.55}
+
+/* ---------- contact links ---------- */
+.contact-links{
+  margin-top:clamp(26px,4vw,42px);
+  max-width:760px;
+}
+.contact-link{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 20px;
+  padding-block:15px;
+  border-top:1px solid var(--line);
+  text-decoration:none;
+}
+.contact-link:last-child{border-bottom:1px solid var(--line)}
+.contact-k{
+  display:inline-flex;
+  align-items:center;
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+  min-width:132px;
+}
+.contact-v{
+  font-family:var(--display);
+  font-size:clamp(19px,3.1vw,32px);
+  line-height:1.1;
+  letter-spacing:.01em;
+  color:var(--ink);
+  word-break:break-word;
+}
+.contact-link:hover .contact-v,
+.contact-link:focus-visible .contact-v{color:var(--accent)}
+.contact-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
