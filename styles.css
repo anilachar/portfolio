@@ -835,3 +835,7 @@ body::after{
   white-space:nowrap;
 }
 .credit-line .sep{color:rgba(244,241,234,.3)}
+
+/* names sit apart on their own spacing, so no dot can orphan at a line end */
+.credit-line{gap:10px 20px}
+.credit-k{margin-right:2px}
