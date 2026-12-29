@@ -11,40 +11,207 @@
   var previewFrame = null;
   var lastFocus = null;
 
-  // first-visit gate: name, what he does, contact and one button. Clicking it
-  // reveals the work one item at a time; returning visitors never see the gate.
-  var gateBtn = document.getElementById('reveal-work');
+  // ---- entry: a film leader you tap to roll -------------------------------
   var rootEl = document.documentElement;
+  var entry = document.getElementById('entry');
+  var entryBtn = document.getElementById('entryOpen');
+  var entryCount = document.getElementById('entryCount');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var opened = false;
 
-  function revealWork(e) {
-    if (e) e.preventDefault();
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function revealWork() {
     try { localStorage.setItem('aa-work', '1'); } catch (err) {}
     rootEl.classList.remove('gated');
-
-    var targets = [document.querySelector('.featured')]
+    var targets = [document.querySelector('.reel'), document.querySelector('.featured')]
       .concat(gridCards)
-      .concat([document.querySelector('.about'), document.querySelector('.tools'),
-               document.querySelector('.credits'), document.querySelector('.contact')])
+      .concat([document.querySelector('.about'), document.querySelector('.titles'),
+               document.querySelector('.credits'), document.querySelector('.tools'),
+               document.querySelector('.contact')])
       .filter(Boolean);
-
     targets.forEach(function (el, i) {
-      el.style.animationDelay = (i * 80) + 'ms';
+      el.style.animationDelay = (i * 60) + 'ms';
       el.classList.add('seq', 'in');
     });
-
-    var work = document.getElementById('work');
-    if (work) {
-      if (work.scrollIntoView) { work.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      else { window.location.hash = '#work'; }
-    }
-
     window.setTimeout(function () {
       targets.forEach(function (el) { el.style.animationDelay = ''; });
-    }, targets.length * 80 + 1200);
+    }, targets.length * 60 + 1000);
+    window.setTimeout(function () {
+      document.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.15) el.classList.add('in');
+      });
+    }, 240);
   }
 
-  if (rootEl.classList.contains('gated') && gateBtn) {
-    gateBtn.addEventListener('click', revealWork);
+  function finishEntry() {
+    if (opened) return;
+    opened = true;
+    entry.classList.add('open');
+    window.setTimeout(revealWork, 200);
+    window.setTimeout(function () {
+      entry.classList.add('done');
+      if (entryBtn) entryBtn.blur();
+    }, 1000);
+  }
+
+  function openEntry() {
+    if (opened || !entry) return;
+    startBed();                       // must run inside the tap, or it never plays
+    if (reduceMotion) { finishEntry(); return; }
+    if (entryBtn) entryBtn.classList.add('counting');
+    var n = 3;
+    if (entryCount) entryCount.textContent = '3';
+    var tick = window.setInterval(function () {
+      n -= 1;
+      if (n > 0) {
+        if (entryCount) {
+          entryCount.textContent = String(n);
+          entryCount.style.animation = 'none';
+          void entryCount.offsetWidth;
+          entryCount.style.animation = '';
+        }
+      } else {
+        window.clearInterval(tick);
+        finishEntry();
+      }
+    }, 300);
+  }
+
+  if (entry && rootEl.classList.contains('gated')) {
+    if (entryBtn) entryBtn.addEventListener('click', openEntry);
+    entry.addEventListener('click', function (e) { if (e.target === entry) openEntry(); });
+    window.setTimeout(function () { if (entryBtn) { try { entryBtn.focus({ preventScroll: true }); } catch (err) {} } }, 80);
+  }
+
+  // ---- sound: the track starts on the entry tap ---------------------------
+  var bed = document.getElementById('bed');
+  var soundBtn = document.getElementById('sound');
+  var soundLabel = document.getElementById('soundLabel');
+  var bedPlaying = false;
+  var BED_SRC = 'assets/audio/bed.m4a';
+
+  function paintSound(on) {
+    if (!soundBtn) return;
+    soundBtn.hidden = false;
+    soundBtn.classList.toggle('on', on);
+    soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', on ? 'Mute the music' : 'Play the music');
+    if (soundLabel) soundLabel.textContent = on ? 'Sound on' : 'Sound off';
+  }
+
+  function startBed() {
+    if (!bed || bedPlaying) return;
+    if (!bed.getAttribute('src')) bed.setAttribute('src', bed.getAttribute('data-src') || BED_SRC);
+    bed.volume = 0.45;
+    var p = bed.play();
+    if (p && typeof p.then === 'function') {
+      p.then(function () { bedPlaying = true; paintSound(true); })
+       .catch(function () { bedPlaying = false; });
+    }
+  }
+
+  if (bed) {
+    bed.addEventListener('error', function () { if (soundBtn) soundBtn.hidden = true; });
+    if (window.fetch) {
+      window.fetch(BED_SRC, { method: 'HEAD' }).then(function (r) {
+        if (r && r.ok) paintSound(false);
+      }).catch(function () {});
+    }
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function () {
+      if (!bed) return;
+      if (!bedPlaying) { startBed(); return; }
+      if (bed.paused) {
+        bed.play().then(function () { paintSound(true); }).catch(function () {});
+      } else {
+        bed.pause(); paintSound(false);
+      }
+    });
+  }
+
+  // ---- hero timecode -----------------------------------------------------
+  var heroTc = document.getElementById('heroTc');
+  if (heroTc && !reduceMotion) {
+    var frames = 0;
+    var lastPaint = 0;
+    window.requestAnimationFrame(function loop(t) {
+      if (!document.hidden && t - lastPaint > 80) {
+        lastPaint = t;
+        frames = (frames + 2) % (25 * 60);
+        heroTc.textContent = '00:00:' + pad2(Math.floor(frames / 25)) + ':' + pad2(frames % 25);
+      }
+      window.requestAnimationFrame(loop);
+    });
+  }
+
+  // ---- the reel: drag the playhead ---------------------------------------
+  var reelTrack = document.getElementById('reelTrack');
+  if (reelTrack) {
+    var reelFrames = [].slice.call(document.querySelectorAll('.reel-frame'));
+    var reelSegs = [].slice.call(reelTrack.querySelectorAll('.reel-seg'));
+    var playhead = document.getElementById('reelPlayhead');
+    var reelTitle = document.getElementById('reelTitle');
+    var reelSub = document.getElementById('reelSub');
+    var reelTc = document.getElementById('reelTc');
+    var clips = [
+      { t: 'Loop', s: 'Editor · HM Films' },
+      { t: 'Kanninalle Katti', s: 'Salaga Suri Anna · MRT Music' },
+      { t: 'Maddane title track', s: 'Maddane · Lahari Music' },
+      { t: 'Kannada Nanna Kannada', s: 'DHPM · Music Bazar' }
+    ];
+    var reelIdx = 0;
+
+    function paintReel(p) {
+      var prog = Math.max(0, Math.min(1, p));
+      if (playhead) playhead.style.left = (prog * 100) + '%';
+      var i = Math.min(clips.length - 1, Math.floor(prog * clips.length));
+      if (i !== reelIdx) {
+        reelIdx = i;
+        reelFrames.forEach(function (f, k) { f.classList.toggle('is-on', k === i); });
+        reelSegs.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+        if (reelTitle) reelTitle.textContent = clips[i].t;
+        if (reelSub) reelSub.textContent = clips[i].s;
+        reelTrack.setAttribute('aria-valuenow', String(i + 1));
+        reelTrack.setAttribute('aria-valuetext', clips[i].t + ', ' + clips[i].s);
+      }
+      if (reelTc) {
+        var sec = prog * 48;
+        var whole = Math.floor(sec);
+        reelTc.textContent = '00:00:' + pad2(whole) + ':' + pad2(Math.floor((sec - whole) * 25));
+      }
+    }
+
+    function reelPos(e) {
+      var r = reelTrack.getBoundingClientRect();
+      return (e.clientX - r.left) / r.width;
+    }
+
+    reelTrack.addEventListener('pointerdown', function (e) {
+      reelTrack.classList.add('dragging');
+      if (reelTrack.setPointerCapture) {
+        try { reelTrack.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      paintReel(reelPos(e));
+      e.preventDefault();
+    });
+    reelTrack.addEventListener('pointermove', function (e) {
+      if (!reelTrack.classList.contains('dragging')) return;
+      paintReel(reelPos(e));
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) {
+      reelTrack.addEventListener(ev, function () { reelTrack.classList.remove('dragging'); });
+    });
+    reelTrack.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = Math.max(0, Math.min(clips.length - 1, reelIdx + (e.key === 'ArrowRight' ? 1 : -1)));
+      paintReel((next + 0.5) / clips.length);
+    });
+    paintReel(0);
   }
 
   // one motion moment: the outlined surname fills in as soon as the page starts moving

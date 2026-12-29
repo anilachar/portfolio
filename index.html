@@ -16,9 +16,37 @@
 
 <script>(function(){try{if(localStorage.getItem('aa-work')!=='1'){document.documentElement.classList.add('gated');}}catch(e){}})();</script>
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<div class="entry" id="entry">
+  <span class="entry-half entry-half--top" aria-hidden="true"></span>
+  <span class="entry-half entry-half--bot" aria-hidden="true"></span>
+  <div class="entry-inner">
+    <p class="entry-mark">Anil Achar</p>
+    <button class="entry-leader" id="entryOpen" type="button" aria-label="Open the portfolio">
+      <span class="entry-disc">
+        <svg class="entry-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <circle class="ring-outer" cx="100" cy="100" r="97"/>
+          <circle class="ring-sweep" cx="100" cy="100" r="97"/>
+          <path class="ring-cross" d="M100 3v194M3 100h194"/>
+        </svg>
+        <svg class="entry-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span class="entry-count" id="entryCount" aria-hidden="true"></span>
+      </span>
+      <span class="entry-cta"><span class="entry-dot" aria-hidden="true"></span>Tap to roll</span>
+    </button>
+    <p class="entry-foot">Feature films<span>·</span>Music videos<span>·</span>Lyricals<span>·</span>Showreels<span>·</span>Wedding films</p>
+  </div>
+</div>
+
+<audio id="bed" loop preload="none" data-src="assets/audio/bed.m4a"></audio>
+<button class="sound" id="sound" type="button" hidden aria-pressed="false" aria-label="Sound on">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="s-on" d="M4 9v6h4l5 4V5L8 9H4zm12.5-1.5a5 5 0 0 1 0 9M19 4.5a9 9 0 0 1 0 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <span id="soundLabel">Sound off</span>
+</button>
 
 <header class="site-head">
   <div class="wrap head-inner">
@@ -52,17 +80,42 @@
       </div>
       <div class="hero-side">
         <p class="hero-lead">Editing for film, music videos and lyricals: rough cuts through to the final cut, with the titles and type built in After Effects and Premiere Pro.</p>
+        <p class="hero-tc" aria-hidden="true"><span class="rec-dot"></span><span id="heroTc">00:00:00:00</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reel" id="reel" aria-label="The reel">
+    <div class="wrap">
+      <header class="reel-head reveal">
+        <p class="micro">The reel</p>
+        <p class="reel-hint">Drag the playhead</p>
+      </header>
+      <div class="reel-stage reveal" id="reelStage">
+        <img class="reel-frame is-on" src="assets/work/ypJKAF4O5ys.webp" alt="Loop official trailer frame" width="1600" height="900" decoding="async">
+        <img class="reel-frame" src="assets/work/ydx1RqYNWgo.webp" alt="Kanninalle Katti lyrical video frame" width="800" height="450" loading="lazy" decoding="async">
+        <img class="reel-frame" src="assets/work/FuSTxW_NDvA.webp" alt="Maddane title track frame" width="800" height="450" loading="lazy" decoding="async">
+        <img class="reel-frame" src="assets/work/kTVWDgR7ieU.webp" alt="Kannada Nanna Kannada lyrical video frame" width="800" height="450" loading="lazy" decoding="async">
+        <p class="reel-cap"><span id="reelTitle">Loop</span><span class="reel-sub" id="reelSub">Editor · HM Films</span></p>
+        <p class="reel-tc" id="reelTc" aria-hidden="true">00:00:00</p>
+      </div>
+      <div class="reel-track" id="reelTrack" role="slider" tabindex="0" aria-label="Scrub through four frames" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Loop">
+        <span class="reel-seg on" data-i="0"><span class="seg-n">01</span>Loop</span>
+        <span class="reel-seg" data-i="1"><span class="seg-n">02</span>Kanninalle Katti</span>
+        <span class="reel-seg" data-i="2"><span class="seg-n">03</span>Maddane title track</span>
+        <span class="reel-seg" data-i="3"><span class="seg-n">04</span>Kannada Nanna Kannada</span>
+        <span class="reel-playhead" id="reelPlayhead" aria-hidden="true"></span>
       </div>
     </div>
   </section>
 
   <section class="featured" aria-label="Feature film">
     <div class="wrap">
-      <div class="featured-head">
+      <div class="featured-head reveal">
         <p class="micro">Feature film</p>
         <p class="featured-note">2026 · Kannada · HM Films</p>
       </div>
-      <article class="card card-feature">
+      <article class="card card-feature reveal">
         <button type="button" data-video="ypJKAF4O5ys" data-title="Loop" data-sub="2026 · Kannada feature · HM Films · Editor">
           <span class="feature-grid">
             <span class="thumb feature-thumb">
@@ -84,7 +137,7 @@
 
   <section class="work" id="work">
     <div class="wrap">
-      <header class="section-head">
+      <header class="section-head reveal">
         <p class="micro">Lyrical videos</p>
         <h2>Twelve lyricals.<br>Five films.</h2>
         <div class="filters" role="group" aria-label="Filter work by film">
@@ -235,6 +288,13 @@
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Feature films</span><span>Music videos</span><span>Rough cuts</span><span>Lyrical videos</span><span>Showreels</span><span>Title sequences</span><span>Social cuts</span><span>Wedding films</span><span>Poster design</span>
+      <span>Feature films</span><span>Music videos</span><span>Rough cuts</span><span>Lyrical videos</span><span>Showreels</span><span>Title sequences</span><span>Social cuts</span><span>Wedding films</span><span>Poster design</span>
+    </div>
+  </div>
+
   <section class="about" id="about">
     <div class="wrap about-grid">
       <div>
@@ -245,7 +305,7 @@
         <p class="body-lg">On long-form, I edited <em>Loop</em>, a 2026 Kannada feature from HM Films directed by Yashwantha. Rough cuts, music videos and feature editing are open work for me.</p>
         <p class="body-lg">Editing and animation in After Effects and Premiere Pro, stills and posters in Photoshop. I also did the poster design for Vedasya Music's <em>Permission</em> (Telugu).</p>
       </div>
-      <div class="facts">
+      <div class="facts reveal">
         <div>
           <p class="micro">Editing</p>
           <ul class="fact-list">
@@ -272,7 +332,7 @@
   <section class="titles" id="titles" aria-label="Title work">
     <div class="wrap">
       <p class="micro">Title work</p>
-      <ul class="credit-list">
+      <ul class="credit-list reveal">
         <li><span class="credit-film">Layers of Love</span><span class="credit-role">Title design and editing · Kannada short film · KRG Studios · 2026</span></li>
         <li><span class="credit-film">Avalokana</span><span class="credit-role">Banner and title animation · Kannada feature</span></li>
         <li><span class="credit-film">Mahakali Street</span><span class="credit-role">Titles · Spar Creations</span></li>
@@ -283,7 +343,7 @@
 <section class="credits" id="credits" aria-label="Worked with">
     <div class="wrap">
       <p class="micro">Worked with</p>
-      <div class="client-grid">
+      <div class="client-grid reveal">
         <div class="client client--lahari">
           <div class="client-mark"><img src="assets/clients/lahari.png" alt="Lahari Music" loading="lazy" width="480" height="260"></div>
           <p class="client-projects">Maddane</p>
@@ -311,7 +371,7 @@
 <section class="tools" aria-label="Software">
     <div class="wrap">
       <p class="micro">Tools</p>
-      <ul class="tool-grid">
+      <ul class="tool-grid reveal">
         <li><span class="tool-mark" aria-hidden="true">Ae</span><span class="tool-name">After Effects</span></li>
         <li><span class="tool-mark" aria-hidden="true">Pr</span><span class="tool-name">Premiere Pro</span></li>
         <li><span class="tool-mark" aria-hidden="true">Ps</span><span class="tool-name">Photoshop</span></li>
@@ -322,9 +382,9 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <p class="micro">Contact</p>
-      <h2 class="contact-head">Got something<br>that needs an edit?</h2>
-      <a class="email" href="mailto:ccnil453@gmail.com">ccnil453@gmail.com</a>
-      <div class="contact-links">
+      <h2 class="contact-head reveal">Got something<br>that needs an edit?</h2>
+      <a class="email reveal" href="mailto:ccnil453@gmail.com">ccnil453@gmail.com</a>
+      <div class="contact-links reveal">
         <a class="contact-link" href="https://www.instagram.com/anil.achar.nm/" target="_blank" rel="noopener">
           <span class="contact-k"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-2px;margin-right:7px"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>Instagram</span>
           <span class="contact-v">@anil.achar.nm</span>
