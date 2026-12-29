@@ -967,7 +967,7 @@ html.gated .site-foot{margin-top:auto}
 .client{
   display:flex;
   flex-direction:column;
-  gap:14px;
+  gap:18px;
   min-width:0;
 }
 .client-mark{
@@ -999,11 +999,12 @@ html.gated .site-foot{margin-top:auto}
 }
 .client-projects{
   margin:0;
-  font-size:11px;
-  line-height:1.55;
-  letter-spacing:.16em;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.45;
+  letter-spacing:.08em;
   text-transform:uppercase;
-  color:var(--muted);
+  color:var(--ink-soft);
 }
 @media (max-width:760px){
   .client-grid{
@@ -1016,6 +1017,8 @@ html.gated .site-foot{margin-top:auto}
   .client--a2{--s:.84}
   .client--mrt{--s:.78}
   .client--bazar{--s:.66}
+  .client{gap:16px}
+  .client-projects{font-size:13px;letter-spacing:.07em}
   .client-mark{height:76px}
   .client-mark img{height:calc(76px * var(--s,1))}
   .client-mark--type span{font-size:22px}
