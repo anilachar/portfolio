@@ -82,7 +82,6 @@
   if (entry && rootEl.classList.contains('gated')) {
     if (entryBtn) entryBtn.addEventListener('click', openEntry);
     entry.addEventListener('click', function (e) { if (e.target === entry) openEntry(); });
-    window.setTimeout(function () { if (entryBtn) { try { entryBtn.focus({ preventScroll: true }); } catch (err) {} } }, 80);
   }
 
   // ---- sound: the track starts on the entry tap ---------------------------
