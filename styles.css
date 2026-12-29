@@ -920,3 +920,11 @@ html.gated .head-nav{display:none}
 @media (max-width:520px){
   html.gated .hero{padding-block:clamp(26px,7vw,48px) clamp(26px,6vw,44px)}
 }
+
+/* the first screen should look finished, not like a page that failed to load */
+html.gated body{min-height:100vh;display:flex;flex-direction:column}
+html.gated main{flex:1 0 auto}
+html.gated .site-foot{margin-top:auto}
+@media (max-width:520px){
+  .hero-name{font-size:clamp(70px,24vw,124px)}
+}
