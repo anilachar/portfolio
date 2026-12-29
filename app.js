@@ -11,6 +11,15 @@
   var previewFrame = null;
   var lastFocus = null;
 
+  // one motion moment: the outlined surname fills in as soon as the page starts moving
+  var heroName = document.querySelector('.hero-name');
+  function heroFill() {
+    if (!heroName) return;
+    heroName.classList.toggle('filled', window.scrollY > 40);
+  }
+  heroFill();
+  window.addEventListener('scroll', heroFill, { passive: true });
+
   function killPreview() {
     if (previewTimer) { clearTimeout(previewTimer); previewTimer = null; }
     if (previewFrame) { previewFrame.remove(); previewFrame = null; }
