@@ -113,7 +113,9 @@
 
   if (bed) {
     bed.addEventListener('error', function () { if (soundBtn) soundBtn.hidden = true; });
-    if (window.fetch) {
+    // returning visitors get the control straight away; first-timers get it
+    // only if the tap actually starts a track, so no dead button appears.
+    if (window.fetch && !rootEl.classList.contains('gated')) {
       window.fetch(BED_SRC, { method: 'HEAD' }).then(function (r) {
         if (r && r.ok) paintSound(false);
       }).catch(function () {});
