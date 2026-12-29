@@ -825,3 +825,13 @@ body::after{
   border-radius:5px;
 }
 .credit-tools .sep{color:rgba(244,241,234,.28)}
+
+/* keep each credit / tool a single unbreakable unit */
+.credit-line{gap:6px 9px}
+.credit-item{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+.credit-line .sep{color:rgba(244,241,234,.3)}
