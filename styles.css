@@ -955,3 +955,24 @@ html.gated .site-foot{margin-top:auto}
   .credit-film{min-width:0}
   .credit-list li{gap:2px 12px}
 }
+
+/* client line: registers at a glance, still quiet */
+.label-row{
+  margin:14px 0 clamp(30px,4vw,46px);
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px clamp(20px,3vw,44px);
+  align-items:baseline;
+}
+.label-row li{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(19px,2.3vw,27px);
+  line-height:1;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  opacity:.78;
+}
