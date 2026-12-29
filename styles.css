@@ -1084,14 +1084,16 @@ html.gated .entry{display:grid}
   transition:opacity .28s ease,transform .28s ease;
 }
 .entry.open .entry-inner{opacity:0;transform:scale(.97);pointer-events:none}
+.entry-leader:focus{outline:none}
+.entry-leader:focus-visible{outline:2px solid rgba(255,90,43,.75);outline-offset:14px;border-radius:50%}
 .entry-mark{
-  margin:0;font-family:var(--display);font-size:clamp(15px,3.6vw,19px);
+  margin:0;font-family:var(--display);font-size:clamp(17px,4vw,22px);
   letter-spacing:.36em;text-transform:uppercase;color:var(--ink);
 }
 .entry-leader{
   display:grid;justify-items:center;gap:clamp(14px,3vw,20px);
-  width:clamp(168px,46vw,212px);padding:0;border:0;background:none;color:inherit;
-  cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:24px;
+  width:clamp(196px,50vw,262px);padding:0;border:0;background:none;color:inherit;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:50%;
 }
 .entry-disc{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1}
 .entry-ring{position:absolute;inset:0;width:100%;height:100%;fill:none}
@@ -1150,17 +1152,22 @@ html.gated .entry{display:grid}
   filter:saturate(.95) contrast(1.04);
 }
 .reel-frame.is-on{opacity:1;transform:scale(1)}
+.reel-stage::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:42%;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(8,8,10,.9),rgba(8,8,10,.45) 45%,transparent);
+}
 .reel-cap{
-  position:absolute;left:clamp(14px,2.4vw,24px);bottom:clamp(12px,2.2vw,20px);
+  position:absolute;left:clamp(14px,2.4vw,24px);bottom:clamp(12px,2.2vw,20px);z-index:2;
   margin:0;display:grid;gap:3px;text-shadow:0 1px 18px rgba(0,0,0,.7);
 }
+@media (min-width:761px){.reel-stage{max-height:min(60vh,620px)}}
 #reelTitle{
   font-family:var(--display);font-size:clamp(19px,3.2vw,30px);line-height:1;
   letter-spacing:.015em;text-transform:uppercase;
 }
 .reel-sub{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft)}
 .reel-tc{
-  position:absolute;right:clamp(12px,2.2vw,20px);top:clamp(10px,2vw,18px);margin:0;
+  position:absolute;z-index:2;right:clamp(12px,2.2vw,20px);top:clamp(10px,2vw,18px);margin:0;
   font-size:10.5px;letter-spacing:.12em;color:var(--ink-soft);
   background:rgba(8,8,10,.55);border:1px solid rgba(244,241,234,.16);
   padding:4px 9px;border-radius:999px;
