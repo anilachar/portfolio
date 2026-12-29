@@ -903,6 +903,7 @@ html.gated .hero-contact{display:flex;flex-wrap:wrap}
 html.gated .featured,
 html.gated .work,
 html.gated .about,
+html.gated .titles,
 html.gated .tools,
 html.gated .credits,
 html.gated .contact{display:none}
@@ -1023,3 +1024,7 @@ html.gated .site-foot{margin-top:auto}
   .client-mark img{height:calc(76px * var(--s,1))}
   .client-mark--type span{font-size:22px}
 }
+
+/* title work sits above the brands */
+.titles{border-top:1px solid var(--line);padding-block:clamp(42px,6vw,76px)}
+.titles .credit-list{margin-top:14px}
