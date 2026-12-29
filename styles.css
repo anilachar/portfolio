@@ -971,12 +971,12 @@ html.gated .site-foot{margin-top:auto}
   min-width:0;
 }
 .client-mark{
-  height:80px;
+  height:88px;
   display:flex;
   align-items:center;
 }
 .client-mark img{
-  height:calc(80px * var(--s,1));
+  height:calc(88px * var(--s,1));
   width:auto;
   max-width:100%;
 }
@@ -1016,7 +1016,7 @@ html.gated .site-foot{margin-top:auto}
   .client--a2{--s:.84}
   .client--mrt{--s:.78}
   .client--bazar{--s:.66}
-  .client-mark{height:66px}
-  .client-mark img{height:calc(66px * var(--s,1))}
+  .client-mark{height:76px}
+  .client-mark img{height:calc(76px * var(--s,1))}
   .client-mark--type span{font-size:22px}
 }
