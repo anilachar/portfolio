@@ -971,23 +971,26 @@ html.gated .site-foot{margin-top:auto}
   min-width:0;
 }
 .client-mark{
-  height:58px;
+  height:80px;
   display:flex;
   align-items:center;
 }
 .client-mark img{
-  height:auto;
+  height:calc(80px * var(--s,1));
   width:auto;
-  max-height:58px;
   max-width:100%;
 }
+.client--lahari{--s:.45}
+.client--a2{--s:.92}
+.client--mrt{--s:.74}
+.client--bazar{--s:.62}
 .client-mark--type{
-  align-items:flex-end;
+  justify-content:flex-start;
 }
 .client-mark--type span{
   font-family:var(--display);
   font-weight:400;
-  font-size:24px;
+  font-size:25px;
   line-height:.86;
   letter-spacing:.02em;
   text-transform:uppercase;
@@ -1008,7 +1011,12 @@ html.gated .site-foot{margin-top:auto}
     gap:26px 20px;
   }
   .client:last-child{grid-column:1/-1}
-  .client-mark{height:48px}
-  .client-mark img{max-height:48px}
-  .client-mark--type span{font-size:19px}
+  .client--hm .client-mark{height:44px}
+  .client--lahari{--s:.52}
+  .client--a2{--s:.84}
+  .client--mrt{--s:.78}
+  .client--bazar{--s:.66}
+  .client-mark{height:66px}
+  .client-mark img{height:calc(66px * var(--s,1))}
+  .client-mark--type span{font-size:22px}
 }
