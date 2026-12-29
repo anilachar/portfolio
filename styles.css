@@ -839,3 +839,77 @@ body::after{
 /* names sit apart on their own spacing, so no dot can orphan at a line end */
 .credit-line{gap:10px 20px}
 .credit-k{margin-right:2px}
+
+/* ---------- rounded controls ---------- */
+.btn{border-radius:999px}
+.btn.ghost{border-radius:999px}
+.chip{border-radius:999px}
+.thumb,.feature-thumb{border-radius:12px;overflow:hidden}
+.card-feature button{border-radius:12px}
+.player-frame{border-radius:12px;overflow:hidden}
+
+/* ---------- tools block ---------- */
+.tools{
+  border-top:1px solid var(--line);
+  padding-block:clamp(40px,6vw,76px);
+}
+.tool-grid{
+  margin:18px 0 0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(22px,3vw,44px);
+}
+.tool-grid li{display:flex;align-items:center;gap:14px}
+.tool-mark{
+  display:inline-grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  border:1px solid rgba(244,241,234,.32);
+  border-radius:16px;
+  font-family:var(--display);
+  font-size:22px;
+  line-height:1;
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+.tool-name{
+  font-size:13.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+@media (max-width:520px){
+  .tool-mark{width:48px;height:48px;border-radius:14px;font-size:19px}
+  .tool-name{font-size:12px}
+}
+
+/* ---------- first-visit gate ---------- */
+.hero-contact{
+  display:none;
+  margin:clamp(20px,3vw,28px) 0 0;
+  gap:12px;
+  align-items:center;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.hero-contact a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.hero-contact a:hover{color:var(--ink);border-color:var(--ink)}
+html.gated .hero-contact{display:flex;flex-wrap:wrap}
+html.gated .featured,
+html.gated .work,
+html.gated .about,
+html.gated .tools,
+html.gated .credits,
+html.gated .contact{display:none}
+
+/* staggered reveal of the work */
+.seq{animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .seq{animation:none}
+}

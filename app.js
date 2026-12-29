@@ -11,6 +11,42 @@
   var previewFrame = null;
   var lastFocus = null;
 
+  // first-visit gate: name, what he does, contact and one button. Clicking it
+  // reveals the work one item at a time; returning visitors never see the gate.
+  var gateBtn = document.getElementById('reveal-work');
+  var rootEl = document.documentElement;
+
+  function revealWork(e) {
+    if (e) e.preventDefault();
+    try { localStorage.setItem('aa-work', '1'); } catch (err) {}
+    rootEl.classList.remove('gated');
+
+    var targets = [document.querySelector('.featured')]
+      .concat(gridCards)
+      .concat([document.querySelector('.about'), document.querySelector('.tools'),
+               document.querySelector('.credits'), document.querySelector('.contact')])
+      .filter(Boolean);
+
+    targets.forEach(function (el, i) {
+      el.style.animationDelay = (i * 80) + 'ms';
+      el.classList.add('seq', 'in');
+    });
+
+    var work = document.getElementById('work');
+    if (work) {
+      if (work.scrollIntoView) { work.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else { window.location.hash = '#work'; }
+    }
+
+    window.setTimeout(function () {
+      targets.forEach(function (el) { el.style.animationDelay = ''; });
+    }, targets.length * 80 + 1200);
+  }
+
+  if (rootEl.classList.contains('gated') && gateBtn) {
+    gateBtn.addEventListener('click', revealWork);
+  }
+
   // one motion moment: the outlined surname fills in as soon as the page starts moving
   var heroName = document.querySelector('.hero-name');
   function heroFill() {
