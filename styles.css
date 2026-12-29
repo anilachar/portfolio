@@ -913,3 +913,10 @@ html.gated .contact{display:none}
 @media (prefers-reduced-motion:reduce){
   .seq{animation:none}
 }
+
+/* first screen fits, and the nav stays out of the way until the work is open */
+html.gated .hero{padding-block:clamp(30px,6vw,84px) clamp(30px,5vw,64px)}
+html.gated .head-nav{display:none}
+@media (max-width:520px){
+  html.gated .hero{padding-block:clamp(26px,7vw,48px) clamp(26px,6vw,44px)}
+}
